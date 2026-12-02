@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: learnhub-app
+  namespace: learnhub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: learnhub-app
+  template:
+    metadata:
+      labels:
+        app: learnhub-app
+    spec:
+      containers:
+        - name: learnhub-app
+          image: learnhub-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: learnhub-config
+            - secretRef:
+                name: learnhub-secret
