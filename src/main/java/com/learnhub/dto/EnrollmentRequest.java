@@ -1,11 +1,8 @@
 package com.learnhub.dto;
 
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 
 public record EnrollmentRequest(
-    @NotNull(message = "L'identifiant de l'élève est obligatoire")
-    Long learnerId,
-
-    @NotNull(message = "L'identifiant du cours est obligatoire")
-    Long courseId
+    @NotNull Long courseId,
+    @NotNull Long learnerId
 ) {}

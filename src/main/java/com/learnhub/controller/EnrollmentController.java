@@ -6,7 +6,6 @@ import com.learnhub.dto.EnrollmentResponse;
 import com.learnhub.service.EnrollmentService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -14,35 +13,41 @@ import java.util.List;
 @RequestMapping("/api/enrollments")
 public class EnrollmentController {
 
-    private final EnrollmentService service;
+    private final EnrollmentService enrollmentService;
 
-    public EnrollmentController(EnrollmentService service) {
-        this.service = service;
-    }
-
-    @PostMapping
-    public ResponseEntity<EnrollmentResponse> create(@Valid @RequestBody EnrollmentRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<EnrollmentResponse> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.findById(id));
+    public EnrollmentController(EnrollmentService enrollmentService) {
+        this.enrollmentService = enrollmentService;
     }
 
     @GetMapping
-    public ResponseEntity<List<EnrollmentResponse>> findAll() {
-        return ResponseEntity.ok(service.findAll());
+    public List<EnrollmentResponse> findAll() {
+        return enrollmentService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public EnrollmentResponse findById(@PathVariable Long id) {
+        return enrollmentService.findById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public EnrollmentResponse create(@Valid @RequestBody EnrollmentRequest request) {
+        return enrollmentService.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public EnrollmentResponse update(@PathVariable Long id, @Valid @RequestBody EnrollmentRequest request) {
+        return enrollmentService.update(id, request);
     }
 
     @PutMapping("/{id}/progress")
-    public ResponseEntity<EnrollmentResponse> updateProgress(@PathVariable Long id, @Valid @RequestBody EnrollmentProgressRequest request) {
-        return ResponseEntity.ok(service.updateProgress(id, request));
+    public EnrollmentResponse updateProgress(@PathVariable Long id, @Valid @RequestBody EnrollmentProgressRequest request) {
+        return enrollmentService.updateProgress(id, request);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        service.delete(id);
-        return ResponseEntity.noContent().build();
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        enrollmentService.delete(id);
     }
 }
