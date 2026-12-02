@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: learnhub-config
+  namespace: learnhub
+data:
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://learnhub-postgres:5432/learnhub"
+  SPRING_DATASOURCE_USERNAME: "learnhub"
+  SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
+  SPRING_JPA_SHOW_SQL: "true"

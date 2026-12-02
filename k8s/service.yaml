@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: learnhub-app-service
+  namespace: learnhub
+spec:
+  type: NodePort
+  selector:
+    app: learnhub-app
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: learnhub-postgres
+  namespace: learnhub
+spec:
+  selector:
+    app: learnhub-postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
