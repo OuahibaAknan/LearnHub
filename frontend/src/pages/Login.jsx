@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { api } from "../services/api";
 import openBook from "../assets/open-book.svg";
 
@@ -87,10 +87,7 @@ export default function Login({ onLogin, theme, toggleTheme }) {
             </button>
           </div>
 
-          <div className="auth-hint muted">
-            <div>Demo admin : admin@learnhub.com / admin123</div>
-            <div>Demo etudiant : sara@test.com / sara123</div>
-          </div>
+
         </div>
       </div>
     </div>
