@@ -318,3 +318,61 @@ th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   .auth-row{grid-template-columns:1fr}
   .user-name{display:none}
 }
+
+/* ===== BOOK ILLUSTRATIONS / DESIGN TOUCHES (Learnthru-like) ===== */
+.hero-banner{gap:20px}
+.hero-banner::after{display:none !important;} /* on remplace l'emoji par une vraie illustration */
+.hero-text{flex:1;min-width:0}
+.hero-kicker{font-size:13px;font-weight:700;color:#C7DC2E;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.hero-art{flex:0 0 280px;display:flex;align-items:center;justify-content:center}
+.hero-illus{width:100%;max-width:280px;height:auto;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))}
+
+/* Fond leger derriere l'image en mode sombre pour qu'elle ressorte */
+.shell.dark .hero-art{background:rgba(255,255,255,.06);border-radius:16px;padding:10px}
+.shell.light .hero-art{background:transparent}
+
+/* Login layout avec illustration */
+.auth-layout{display:flex;gap:24px;align-items:stretch;max-width:980px;width:100%}
+.auth-visual{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:280px}
+.auth-visual-title{font-size:28px;margin:10px 0 8px 0;color:var(--text)}
+.auth-visual-text{color:var(--muted);margin-bottom:18px;max-width:320px}
+.auth-illus-wrap{background:rgba(35,116,227,.06);border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:center}
+.shell.dark .auth-illus-wrap{background:rgba(255,255,255,.07)}
+.auth-illus{width:100%;max-width:320px;height:auto;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.12))}
+.auth-card{flex:1;max-width:460px}
+.auth-brand.small{display:none}
+
+/* Icone livre par categorie (page Cours) */
+.cat-pill{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.book-icon{flex:none;display:block}
+.shell.dark .cat-pill{color:#e5e7eb}
+
+/* Petits details design : ombres douces + coins arrondis */
+.panel,.auth-card,.auth-visual{border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.shell.dark .panel,.shell.dark .auth-card,.shell.dark .auth-visual{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.kpis > div{box-shadow:0 4px 14px rgba(15,23,42,.05);border-radius:16px}
+
+/* Boutons : bleu #2374E3, accent jaune-vert #C7DC2E */
+.btn.primary{background:#2374E3 !important;color:#fff !important;border:0;box-shadow:0 8px 20px rgba(35,116,227,.28) !important;font-weight:800}
+.btn.primary:hover{filter:brightness(1.06)}
+.link{color:#2374E3 !important}
+.shell.dark .link{color:#6aa9ff !important}
+.nav-active-dot, .hero-kicker{color:#C7DC2E}
+.reminder-dot{background:#C7DC2E !important}
+.cal-day.has-event::after{background:#C7DC2E}
+
+/* Accent #C7DC2E sur petits details */
+.kpis small{background:rgba(199,220,46,.18) !important;color:#7a8a12 !important}
+.shell.dark .kpis small{color:#C7DC2E !important;background:rgba(199,220,46,.12) !important}
+
+@media(max-width:900px){
+  .auth-layout{flex-direction:column;max-width:520px}
+  .auth-visual{min-width:0}
+  .auth-brand.small{display:flex}
+  .auth-visual .auth-brand{display:none}
+  .hero-banner{flex-direction:column;align-items:flex-start}
+  .hero-art{width:100%;max-width:320px;flex:none}
+}
+
+/* Accent jaune-vert plus visible en mode clair */
+.shell.light .hero-kicker{color:#7a8a12}

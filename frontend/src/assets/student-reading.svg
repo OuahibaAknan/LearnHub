@@ -1,0 +1,45 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">
+  <defs>
+    <linearGradient id="skin" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f2c9a0"/>
+      <stop offset="100%" stop-color="#e0a97a"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#7c8cf8"/>
+      <stop offset="100%" stop-color="#4f5fd8"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="160" cy="200" rx="110" ry="14" fill="#000" opacity="0.08"/>
+  <!-- desk -->
+  <rect x="60" y="150" width="200" height="12" rx="4" fill="#e5c9a8"/>
+  <rect x="75" y="162" width="10" height="35" rx="3" fill="#d1b08a"/>
+  <rect x="235" y="162" width="10" height="35" rx="3" fill="#d1b08a"/>
+  <!-- open book on desk -->
+  <path d="M120 150 L160 142 L200 150 L200 170 L160 162 L120 170 Z" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
+  <line x1="160" y1="142" x2="160" y2="162" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="130" y1="152" x2="150" y2="150" stroke="#bfdbfe" stroke-width="2"/>
+  <line x1="130" y1="158" x2="150" y2="156" stroke="#bfdbfe" stroke-width="2"/>
+  <line x1="170" y1="150" x2="190" y2="152" stroke="#bfdbfe" stroke-width="2"/>
+  <line x1="170" y1="156" x2="190" y2="158" stroke="#bfdbfe" stroke-width="2"/>
+  <!-- body -->
+  <path d="M130 150 C130 120 140 105 160 100 C180 105 190 120 190 150 Z" fill="url(#shirt)"/>
+  <!-- neck -->
+  <rect x="152" y="86" width="16" height="18" rx="6" fill="url(#skin)"/>
+  <!-- head -->
+  <ellipse cx="160" cy="68" rx="26" ry="28" fill="url(#skin)"/>
+  <!-- hair -->
+  <path d="M134 70 C132 45 145 35 160 34 C178 35 190 48 188 72 C186 58 176 50 160 50 C144 50 136 58 134 72 Z" fill="#4a2e1f"/>
+  <path d="M134 70 C130 90 132 110 140 125" fill="none" stroke="#4a2e1f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M188 72 C192 92 190 112 182 125" fill="none" stroke="#4a2e1f" stroke-width="10" stroke-linecap="round"/>
+  <!-- face -->
+  <circle cx="152" cy="70" r="2.5" fill="#3b2a1f"/>
+  <circle cx="170" cy="70" r="2.5" fill="#3b2a1f"/>
+  <path d="M154 82 Q160 86 166 82" fill="none" stroke="#b06a5a" stroke-width="2" stroke-linecap="round"/>
+  <!-- arms -->
+  <path d="M135 120 C115 132 110 145 120 152" fill="none" stroke="url(#shirt)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M185 120 C205 132 210 145 200 152" fill="none" stroke="url(#shirt)" stroke-width="12" stroke-linecap="round"/>
+  <!-- sparkles -->
+  <circle cx="70" cy="60" r="4" fill="#C7DC2E"/>
+  <circle cx="255" cy="55" r="3" fill="#C7DC2E"/>
+  <path d="M250 120 l3 6 6 3 -6 3 -3 6 -3-6 -6-3 6-3z" fill="#fbbf24"/>
+</svg>

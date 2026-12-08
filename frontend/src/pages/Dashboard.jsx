@@ -1,5 +1,6 @@
 ﻿import Bar from "../components/Bar";
 import Calendar from "../components/Calendar";
+import booksStack from "../assets/books-stack.svg";
 
 const LEVELS = { DEBUTANT: "Debutant", INTERMEDIAIRE: "Intermediaire", AVANCE: "Avance" };
 
@@ -21,13 +22,17 @@ export default function Dashboard({ courses, categories, learners, enrollments =
         <p>Apprends plus vite. Progresse plus loin. Reussis plus fort.</p>
       </div>
 
-      {/* Bandeau de bienvenue (style Learnthru) */}
+      {/* Bandeau de bienvenue (style Learnthru) avec image de livres a droite */}
       <div className="hero-banner">
-        <div>
+        <div className="hero-text">
+          <p className="hero-kicker">Bon retour 👋</p>
           <h2>Welcome back !</h2>
           <p>Tu as {courses.length} cours disponibles. Continue ton apprentissage.</p>
+          <button className="btn primary" onClick={() => setPage("courses")}>Explorer les cours</button>
         </div>
-        <button className="btn primary" onClick={() => setPage("courses")}>Explorer les cours</button>
+        <div className="hero-art">
+          <img src={booksStack} alt="Pile de livres colores" className="hero-illus" />
+        </div>
       </div>
 
       {/* Stats (conservees) */}
