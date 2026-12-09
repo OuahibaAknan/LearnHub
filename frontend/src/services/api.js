@@ -1,6 +1,7 @@
-﻿// En dev, Vite proxie /api vers http://localhost:8080 (voir vite.config.js) => pas de CORS.
-// On garde l'URL complete en fallback si besoin (ex: build servi autrement).
-const API = import.meta.env.VITE_API_URL || "/api";
+﻿// En dev on appelle directement le backend sur localhost:8080 (CORS autorise cote backend).
+// En prod/build, /api permet de passer par un proxy/reverse-proxy si besoin.
+// VITE_API_URL permet de surcharger l'URL si necessaire.
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:8080/api" : "/api");
 const json = (body, method = "POST") => ({ method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 export const api = {
