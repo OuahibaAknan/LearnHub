@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.List;
+import com.learnhub.exception.DuplicateResourceException;
 
 @Service
 @Transactional(readOnly = true)
@@ -46,7 +47,7 @@ public class EnrollmentService {
     @Transactional
     public EnrollmentResponse create(EnrollmentRequest request) {
         if (enrollmentRepository.existsByLearnerIdAndCourseId(request.learnerId(), request.courseId())) {
-            throw new IllegalArgumentException("Apprenant déjà inscrit à ce cours");
+            throw new DuplicateResourceException("Apprenant déjà inscrit à ce cours");
         }
         Course course = courseRepository.findById(request.courseId())
             .orElseThrow(() -> new ResourceNotFoundException("Cours introuvable avec id : " + request.courseId()));

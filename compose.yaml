@@ -1,6 +1,8 @@
 services:
   db:
     image: postgres:16
+    ports:
+      - "5432:5432"
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
@@ -12,7 +14,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
   app:
     build: .
     image: learnhub:latest
@@ -27,6 +28,5 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
     ports:
       - "8080:8080"
-
 volumes:
   postgres_data:
